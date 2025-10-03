@@ -1,0 +1,10 @@
+for module shiftReg1
+line 6 ......q declared as wire so changed it to reg
+line 8 ......shiftreg declared as wire so changed it to reg because it has to store values
+line 10......have to use "always" block for reg and gave some time delay #5
+ 
+ similar changes done to other modules as well
+ lines 24,42,55 .....q declared as wire so changed it to reg
+ lines 26,44,57.....shiftreg declared as wire so changed it to reg because it has to store values
+ lines 28,46,59 .....have to use "always" block for reg and gave some time delay #5
+ 

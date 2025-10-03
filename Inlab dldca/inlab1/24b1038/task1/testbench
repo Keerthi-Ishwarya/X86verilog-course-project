@@ -1,0 +1,122 @@
+#! /usr/local/bin/vvp
+:ivl_version "13.0 (devel)" "(s20221226-533-g676b36e45)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/local/lib/ivl/system.vpi";
+:vpi_module "/usr/local/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/local/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/local/lib/ivl/v2005_math.vpi";
+:vpi_module "/usr/local/lib/ivl/va_math.vpi";
+S_0x5560785e7020 .scope module, "subtractor_tb" "subtractor_tb" 2 3;
+ .timescale -9 -12;
+v0x556078602590_0 .var "a", 1 0;
+v0x556078602650_0 .var "b", 1 0;
+v0x556078602720_0 .net "sub", 1 0, L_0x556078602af0;  1 drivers
+S_0x5560785e71b0 .scope module, "uut" "subtractor" 2 10, 3 1 0, S_0x5560785e7020;
+ .timescale 0 0;
+    .port_info 0 /INPUT 2 "a";
+    .port_info 1 /INPUT 2 "b";
+    .port_info 2 /OUTPUT 2 "sub";
+L_0x5560786029e0 .functor XOR 1, L_0x556078602820, L_0x5560786028f0, C4<0>, C4<0>;
+L_0x556078602da0 .functor NOT 1, L_0x556078602d00, C4<0>, C4<0>, C4<0>;
+L_0x556078602e60 .functor AND 1, L_0x556078602c30, L_0x556078602da0, C4<1>, C4<1>;
+L_0x556078603050 .functor NOT 1, L_0x556078602f70, C4<0>, C4<0>, C4<0>;
+L_0x5560786030f0 .functor AND 1, L_0x556078602e60, L_0x556078603050, C4<1>, C4<1>;
+L_0x5560786032a0 .functor NOT 1, L_0x556078603200, C4<0>, C4<0>, C4<0>;
+L_0x556078603490 .functor AND 1, L_0x5560786032a0, L_0x5560786033a0, C4<1>, C4<1>;
+L_0x5560786035f0 .functor AND 1, L_0x556078603490, L_0x556078603550, C4<1>, C4<1>;
+L_0x556078603750 .functor OR 1, L_0x5560786030f0, L_0x5560786035f0, C4<0>, C4<0>;
+v0x5560785da030_0 .net *"_ivl_12", 0 0, L_0x556078602c30;  1 drivers
+v0x556078601440_0 .net *"_ivl_14", 0 0, L_0x556078602d00;  1 drivers
+v0x556078601520_0 .net *"_ivl_15", 0 0, L_0x556078602da0;  1 drivers
+v0x5560786015e0_0 .net *"_ivl_17", 0 0, L_0x556078602e60;  1 drivers
+v0x5560786016c0_0 .net *"_ivl_20", 0 0, L_0x556078602f70;  1 drivers
+v0x5560786017f0_0 .net *"_ivl_21", 0 0, L_0x556078603050;  1 drivers
+v0x5560786018d0_0 .net *"_ivl_23", 0 0, L_0x5560786030f0;  1 drivers
+v0x5560786019b0_0 .net *"_ivl_26", 0 0, L_0x556078603200;  1 drivers
+v0x556078601a90_0 .net *"_ivl_27", 0 0, L_0x5560786032a0;  1 drivers
+v0x556078601b70_0 .net *"_ivl_3", 0 0, L_0x556078602820;  1 drivers
+v0x556078601c50_0 .net *"_ivl_30", 0 0, L_0x5560786033a0;  1 drivers
+v0x556078601d30_0 .net *"_ivl_31", 0 0, L_0x556078603490;  1 drivers
+v0x556078601e10_0 .net *"_ivl_34", 0 0, L_0x556078603550;  1 drivers
+v0x556078601ef0_0 .net *"_ivl_35", 0 0, L_0x5560786035f0;  1 drivers
+v0x556078601fd0_0 .net *"_ivl_37", 0 0, L_0x556078603750;  1 drivers
+v0x5560786020b0_0 .net *"_ivl_5", 0 0, L_0x5560786028f0;  1 drivers
+v0x556078602190_0 .net *"_ivl_6", 0 0, L_0x5560786029e0;  1 drivers
+v0x556078602270_0 .net "a", 1 0, v0x556078602590_0;  1 drivers
+v0x556078602350_0 .net "b", 1 0, v0x556078602650_0;  1 drivers
+v0x556078602430_0 .net "sub", 1 0, L_0x556078602af0;  alias, 1 drivers
+L_0x556078602820 .part v0x556078602590_0, 0, 1;
+L_0x5560786028f0 .part v0x556078602650_0, 0, 1;
+L_0x556078602af0 .concat8 [ 1 1 0 0], L_0x5560786029e0, L_0x556078603750;
+L_0x556078602c30 .part v0x556078602590_0, 1, 1;
+L_0x556078602d00 .part v0x556078602650_0, 0, 1;
+L_0x556078602f70 .part v0x556078602650_0, 1, 1;
+L_0x556078603200 .part v0x556078602650_0, 1, 1;
+L_0x5560786033a0 .part v0x556078602590_0, 1, 1;
+L_0x556078603550 .part v0x556078602590_0, 0, 1;
+    .scope S_0x5560785e7020;
+T_0 ;
+    %vpi_call 2 17 "$dumpfile", "wave.vcd" {0 0 0};
+    %vpi_call 2 18 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x5560785e7020 {0 0 0};
+    %vpi_call 2 19 "$display", "Time\011 a\011 b\011 sub" {0 0 0};
+    %vpi_call 2 20 "$monitor", "%0dns\011 %b\011 %b\011 %b", $time, v0x556078602590_0, v0x556078602650_0, v0x556078602720_0 {0 0 0};
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x556078602590_0, 0, 2;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x556078602650_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x556078602590_0, 0, 2;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x556078602650_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x556078602590_0, 0, 2;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x556078602650_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x556078602590_0, 0, 2;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x556078602650_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x556078602590_0, 0, 2;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x556078602650_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x556078602590_0, 0, 2;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x556078602650_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x556078602590_0, 0, 2;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x556078602650_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x556078602590_0, 0, 2;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x556078602650_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x556078602590_0, 0, 2;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x556078602650_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x556078602590_0, 0, 2;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x556078602650_0, 0, 2;
+    %delay 10000, 0;
+    %vpi_call 2 37 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_module.v";
+    "module.v";
